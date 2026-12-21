@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: india-job-radar
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: SESSION_DAILY_SEARCH_LIMIT
+        value: 3
+      - key: SEARCH_COOLDOWN_SECONDS
+        value: 30
